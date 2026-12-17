@@ -11,7 +11,7 @@ x-hardened: &hardened
 
 services:
   db:
-    image: pgvector/pgvector:0.8.7-pg18-trixie
+    image: pgvector/pgvector:1.0.0-pg18-trixie
     environment:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in back/.env}
       POSTGRES_DB: timbre
@@ -44,7 +44,7 @@ services:
   # Role passwords are secrets, so they are set from back/.env on every start, not in a migration.
   role-passwords:
     <<: *hardened
-    image: pgvector/pgvector:0.8.7-pg18-trixie
+    image: pgvector/pgvector:1.0.0-pg18-trixie
     user: postgres
     environment:
       PGHOST: db
